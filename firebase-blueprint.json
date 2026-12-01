@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A user-owned AI chat thread containing configuration and summary metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the conversation owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Concise conversation title (1-120 chars)."
+        },
+        "personaId": {
+          "type": "string",
+          "description": "Selected AI persona identifier.",
+          "enum": ["balanced", "creative", "coder", "tutor", "concise"]
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Selected Gemini model identifier.",
+          "enum": ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Truncated preview of the latest message (0-300 chars)."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the conversation is pinned to the top of the drawer."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in the conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "personaId",
+        "modelId",
+        "lastMessagePreview",
+        "pinned",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual user or AI model turn inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the conversation owner."
+        },
+        "role": {
+          "type": "string",
+          "description": "Message speaker role.",
+          "enum": ["user", "model"]
+        },
+        "text": {
+          "type": "string",
+          "description": "Markdown message content (0-32000 chars)."
+        },
+        "hasImageAttachment": {
+          "type": "boolean",
+          "description": "Whether the user turn included a multimodal image attachment."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Gemini model used for this turn (empty for user turns)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "text",
+        "hasImageAttachment",
+        "modelId",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Per-user AI conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Ordered message turns belonging to a user's conversation."
+    }
+  }
+}

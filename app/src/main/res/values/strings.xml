@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Aether</string>
+    <string name="app_tagline">Thoughtful AI dialogue, synced everywhere.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="new_chat">New chat</string>
+    <string name="composer_placeholder">Ask anything</string>
+    <string name="attach_image_cd">Attach image</string>
+    <string name="send_message_cd">Send message</string>
+    <string name="stop_generation_cd">Stop generating</string>
+    <string name="open_drawer_cd">Open conversation history</string>
+    <string name="copy_code">Copy code</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="sign_out">Log out</string>
+    <string name="delete_conversation">Delete</string>
+    <string name="rename_conversation">Rename</string>
+</resources>
